@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TabFade</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <h1>TabFade</h1>
+      <p data-i18n="heroTagline">让标签页切换拥有动画</p>
+    </header>
+
+    <section class="card">
+      <div class="section-heading">
+        <div>
+          <h2 data-i18n="scopeTitle">运行范围</h2>
+        </div>
+        <button id="enabled" class="toggle" type="button" aria-pressed="true">动画已开启</button>
+      </div>
+      <div class="field-grid">
+        <label class="field">
+          <span data-i18n="modeLabel">站点过滤模式</span>
+          <select id="mode">
+            <option value="blacklist" data-i18n="modeBlacklist">黑名单模式</option>
+            <option value="whitelist" data-i18n="modeWhitelist">白名单模式</option>
+          </select>
+        </label>
+        <div class="field">
+          <span data-i18n="siteListLabel">域名规则</span>
+          <textarea id="siteList" rows="5" spellcheck="false" data-i18n-placeholder="siteListPlaceholder"></textarea>
+          <small id="siteHint"></small>
+        </div>
+      </div>
+      <p class="note" data-i18n-html="siteNote"></p>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="effectsTitle">动画效果</h2>
+      <div class="field-grid two">
+        <label class="field">
+          <span data-i18n="animationLabel">动画类型</span>
+          <select id="animation">
+            <option value="blur" data-i18n="animBlur">Blur Reveal · 模糊渐变</option>
+            <option value="wipe" data-i18n="animWipe">Angular Wipe · 角度擦除</option>
+            <option value="contract" data-i18n="animContract">Blur Contract · 模糊收缩</option>
+          </select>
+        </label>
+        <label class="field">
+          <span><span data-i18n="durationLabel">动画时长</span> <output id="durationOut">350 ms</output></span>
+          <input id="durationMs" type="range" min="80" max="1500" step="10">
+        </label>
+        <label class="field" id="opacityField">
+          <span><span data-i18n="bandLabel">擦除光带强度</span> <output id="opacityOut">85%</output></span>
+          <input id="initialOpacity" type="range" min="40" max="100" step="1">
+        </label>
+        <label class="field" id="blurField">
+          <span><span data-i18n="blurLabel">初始模糊半径</span> <output id="blurOut">24 px</output></span>
+          <input id="blurPx" type="range" min="0" max="30" step="1">
+        </label>
+        <label class="field" id="angleField">
+          <span><span data-i18n="angleLabel">擦除角度</span> <output id="angleOut">35°</output></span>
+          <input id="wipeAngleDeg" type="range" min="0" max="360" step="1">
+        </label>
+      </div>
+      <label class="field easing-field">
+        <span data-i18n="easingLabel">动画曲线</span>
+        <input id="easing" type="text" spellcheck="false" placeholder="cubic-bezier(0.22, 1, 0.36, 1)">
+        <small data-i18n="easingHint"></small>
+      </label>
+      <label class="check-row"><input id="useThemeColor" type="checkbox"><span><strong data-i18n="themeLabel">读取网页主题色</strong><small data-i18n="themeHint"></small></span></label>
+    </section>
+
+    <section class="card">
+      <h2 data-i18n="behaviorTitle">切换行为与性能</h2>
+      <label class="check-row"><input id="skipRapidSwitch" type="checkbox"><span><strong data-i18n="skipLabel">快速连续切换时跳过动画</strong><small data-i18n="skipHint"></small></span></label>
+      <label class="field compact" id="thresholdField">
+        <span><span data-i18n="thresholdLabel">快速切换阈值</span> <output id="thresholdOut">160 ms</output></span>
+        <input id="rapidThresholdMs" type="range" min="0" max="1000" step="10">
+      </label>
+      <label class="field compact" id="fpsField">
+        <span><span data-i18n="fpsLabel">动画刷新率上限</span> <output id="fpsOut">跟随显示器</output></span>
+        <select id="normalSampleFps">
+          <option value="0" data-i18n="fpsFollow">跟随显示器刷新率</option>
+          <option value="60">60 fps</option>
+          <option value="90">90 fps</option>
+          <option value="120">120 fps</option>
+          <option value="144">144 fps</option>
+        </select>
+      </label>
+      <div class="performance-panel">
+        <label class="check-row"><input id="performanceMode" type="checkbox"><span><strong data-i18n="perfLabel">性能优先模式</strong><small data-i18n="perfHint">可自定义限制程度</small></span></label>
+        <div class="perf-controls" id="perfFields">
+          <label class="field compact">
+            <span><span data-i18n="perfFpsLabel">性能模式采样上限</span> <output id="perfFpsOut">30 fps</output></span>
+            <select id="performanceSampleFps">
+              <option value="24">24 fps</option>
+              <option value="30">30 fps</option>
+              <option value="45">45 fps</option>
+              <option value="60">60 fps</option>
+            </select>
+          </label>
+          <label class="field compact">
+            <span><span data-i18n="perfBlurLabel">性能模式模糊上限</span> <output id="perfBlurOut">6 px</output></span>
+            <input id="performanceBlurCapPx" type="range" min="0" max="30" step="1">
+          </label>
+        </div>
+      </div>
+      <p class="note" data-i18n="perfNote"></p>
+    </section>
+
+    <footer class="actions">
+      <span id="status" role="status" aria-live="polite" data-i18n="statusIdle"></span>
+      <div class="button-row">
+        <button id="reset" class="secondary" type="button" data-i18n="btnReset">恢复默认</button>
+        <button id="save" class="primary" type="button" data-i18n="btnSave">保存设置</button>
+      </div>
+    </footer>
+  </main>
+  <script src="../shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

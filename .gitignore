@@ -1,0 +1,7 @@
+dist/
+*.zip
+*.xpi
+node_modules/
+test-results/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "name": "tabfade-framework",
+  "version": "1.0.2",
+  "private": true,
+  "description": "Firefox extension framework for animated tab-switch reveals",
+  "scripts": {
+    "test": "node --test tests/*.test.cjs",
+    "package": "node scripts/package.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
