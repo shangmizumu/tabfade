@@ -8,6 +8,8 @@ let enabledState = true;
 
 function localize() {
   document.documentElement.lang = browser.i18n.getUILanguage();
+  document.title = t('extName');
+  document.getElementById('brand').textContent = t('extName');
   for (const el of document.querySelectorAll('[data-i18n]')) el.textContent = t(el.dataset.i18n);
 }
 

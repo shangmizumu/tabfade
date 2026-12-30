@@ -1,6 +1,6 @@
 {
   "name": "tabfade-framework",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "description": "Firefox extension framework for animated tab-switch reveals",
   "scripts": {

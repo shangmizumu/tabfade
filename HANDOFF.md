@@ -1,8 +1,8 @@
-# TabFade 交接文档（Handoff）
+# TabFade（扉的页）交接文档（Handoff）
 
 > 面向后续合并多款 Firefox 体验优化、统一文档口径的协调者与开发者。
 > 本文描述**当前源码的真实行为**，与 `README.md`（用户向）、`HARNESS.md`（接口契约）互为补充。
-> 基准版本：源码 `1.0.2`（已包含 1.0.1 之后的时长同步修复）。编写日期：2026-11-30；2026-12-29 更新到 1.0.2（文档漂移修复、打包脚本、store 截图入仓、本地 Git 仓库）。
+> 基准版本：源码 `1.0.3`（中文名定为“扉的页”，扩展界面随 `zh_CN` 语言显示中文名；英文环境保持 TabFade）。编写日期：2026-11-30；2026-12-29 更新到 1.0.2（文档漂移修复、打包脚本、store 截图入仓、本地 Git 仓库）；2026-12-30 更新到 1.0.3（中文名“扉的页”，弹窗/设置页品牌名随语言切换）。
 
 ---
 
@@ -12,15 +12,15 @@
 
 | 项目 | 状态 |
 | --- | --- |
-| 源码版本 | `manifest.json` / `package.json` 均 `1.0.2`（2026-12-29 从 1.0.1 升级，纳入时长同步修复） |
-| Firefox | `1.0.1` 已通过 AMO **unlisted（自托管）签名**；`1.0.2` 待打包并提交 listed |
-| Chrome / Edge | `1.0.1` 已在本机 Edge 实测通过；`1.0.2` 打包产物在 `dist/chrome`，未上架 |
+| 源码版本 | `manifest.json` / `package.json` 均 `1.0.3`（2026-12-30 从 1.0.2 升级，加入中文名“扉的页”） |
+| Firefox | `1.0.1` 已通过 AMO **unlisted（自托管）签名**；`1.0.3` 待打包并提交 listed |
+| Chrome / Edge | `1.0.1` 已在本机 Edge 实测通过；`1.0.3` 打包产物在 `dist/chrome`，未上架 |
 | 图标 | 已有（SVG 源 + 5 个清单尺寸 + 300/256/512 商店素材） |
 | 截图 | 已有 3 张 1280×800，已入仓 `store/` |
-| 开源 | 已定 MIT；`LICENSE`、`PRIVACY.md`、`README.md` 已写好；本地 Git 仓库已初始化（`main`，tag `v1.0.2`），GitHub 远端待创建/推送 |
-| 下一次发布 | `1.0.2`（AMO 同一附加组件的版本号唯一，`1.0.1` 已被占用） |
+| 开源 | 已定 MIT；`LICENSE`、`PRIVACY.md`、`README.md` 已写好；本地 Git 仓库已初始化（`main`，tag `v1.0.3`），GitHub 远端待创建/推送 |
+| 下一次发布 | `1.0.3`（AMO 同一附加组件的版本号唯一，`1.0.1` 已被占用） |
 
-> 2026-12-29：`manifest.json` 与 `package.json` 已统一为 `1.0.2`；`npm run package` 会重新生成 `dist/firefox`、`dist/chrome` 与 `dist/tabfade-<target>-1.0.2.zip`（zip 内路径统一为 `/`）。工作区根目录遗留的 `tabfade-*.zip` 为历史包，不属于仓库内容。
+> 2026-12-30：`manifest.json` 与 `package.json` 统一为 `1.0.3`；`zh_CN` 下 `extName`/`actionTitle` 为“扉的页”，`optionsTitle` 为“扉的页 设置”，popup 与 options 页的品牌标题通过 `browser.i18n` 读取 `extName`；英文环境仍显示 TabFade。`npm run package` 生成 `dist/tabfade-<target>-1.0.3.zip`（zip 内路径统一为 `/`）。工作区根目录遗留的 `tabfade-*.zip` 为历史包，不属于仓库内容。
 
 ---
 
@@ -230,7 +230,7 @@ host[data-tabfade="true"][data-tabfade-show]   (closed shadow root)
 
 ### 6.2 文档与版本一致性
 
-- **每完成一轮修复/更新，同步升版本号**（`manifest.json` 与 `package.json` 两处）。已提交给 AMO 的版本号不可复用；当前下一个可用版本为 `1.0.2`。
+- **每完成一轮修复/更新，同步升版本号**（`manifest.json` 与 `package.json` 两处）。已提交给 AMO 的版本号不可复用；当前版本为 `1.0.3`。
 - 默认值改动时必须同步：`shared.js` 的 `DEFAULTS` → `options/options.html` 里 `<output>` 的静态回退文字 → `HARNESS.md` 配置表 → `README.md` 默认参数表。
 - 新增或改名 UI 文案必须同步 `_locales/en/messages.json` 与 `_locales/zh_CN/messages.json`；`en` 是默认语言，也是其他语种的回退。
 - Firefox 清单是唯一事实源；Chrome 清单必须由它生成，不要手改 `dist/chrome/manifest.json`。

@@ -1,8 +1,8 @@
 {
-  "extName": { "message": "TabFade" },
+  "extName": { "message": "扉的页" },
   "extDesc": { "message": "为 Firefox 标签页切换提供可配置的动画。" },
-  "actionTitle": { "message": "TabFade" },
-  "optionsTitle": { "message": "TabFade 设置" },
+  "actionTitle": { "message": "扉的页" },
+  "optionsTitle": { "message": "扉的页 设置" },
   "heroTagline": { "message": "让标签页切换拥有动画" },
   "scopeTitle": { "message": "运行范围" },
   "enabledOn": { "message": "动画已开启" },
