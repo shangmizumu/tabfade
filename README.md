@@ -102,8 +102,7 @@ npm run package
 ├── _locales/            中英文文案
 ├── scripts/             打包脚本
 ├── store/               商店截图
-├── tests/               单元测试
-└── HARNESS.md           接口约定与验收项
+└── tests/               单元测试
 ```
 
 ## 许可证
