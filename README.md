@@ -1,100 +1,102 @@
-# TabFade（扉的页）
+# TabFade (扉的页)
 
-在标签页切换时，给新出现的网页加上一段入场动画，让切换不再是生硬的瞬间跳变。
+[中文](./README.zh-CN.md) / [English](./README.md)
 
-模糊、擦除、收缩——都只作用于扩展自己的覆盖层，不修改网页本身。
+Every time you switch tabs, the newly shown page plays an entrance animation, so the switch is no longer a hard, instant cut.
 
-##下载链接：
+Blur, wipe and contract all operate only on the extension's own overlay; the page itself is never modified.
+
+## Download Links
 
 
-![模糊、擦除与清晰三种状态的对比](store/01-blur-progression.png)
+![Comparison of blur, wipe and clear states](store/01-blur-progression.png)
 
-## 三种动画
+## Three animations
 
-| 效果 | 表现 |
+| Effect | Behaviour |
 | --- | --- |
-| **Blur Reveal**（模糊） | 新页面从模糊逐渐对焦清晰，没有白色雾面或其它遮挡物，只有模糊半径一路降到 0。 |
-| **Angular Wipe**（擦除） | 一条软边遮罩按设定角度把模糊擦掉，擦过的地方立刻可读；一道淡色光带跟着擦除前沿推进。 |
-| **Blur Contract**（收缩） | 模糊被裁成从四周向中心收缩的圆核，网页由边缘向中心逐渐清晰，残余模糊同时淡出。 |
+| **Blur Reveal** | The new page comes into focus from a blur, with no white veil or other cover — only the blur radius falling to 0. |
+| **Angular Wipe** | A soft-edged mask wipes the blur away at a configured angle; the wiped area becomes readable immediately, and a faint light band follows the wipe front. |
+| **Blur Contract** | The blur is clipped into a circular core that contracts from all sides toward the centre; the page clears from the edges inward while the residual blur fades out. |
 
-三者共用同一个时长与缓动曲线，切换效果不会忽快忽慢。
+All three share the same duration and easing curve, so switches never feel uneven.
 
-## 兼容性
+## Compatibility
 
-- Firefox 109 及以上
-- Chromium 102 及以上内核的浏览器（Microsoft Edge、Google Chrome）
+- Firefox 109 and later
+- Chromium 102+ browsers (Microsoft Edge, Google Chrome)
 
-## 安装
+## Installation
 
 ### Firefox
 
-已签名版本：
+Signed version:
 
-本地试用：
+Local trial:
 
-1. 打开 `about:debugging#/runtime/this-firefox`
-2. 点击“临时载入附加组件”
-3. 选择解压目录中的 `manifest.json`
+1. Open `about:debugging#/runtime/this-firefox`
+2. Click "Load Temporary Add-on"
+3. Select `manifest.json` in the extracted directory
 
 
 ### Edge / Chrome
 
-商店版本：<待上架>
+Store version: <pending>
 
-本地试用：下载 Release 中的压缩包并解压，打开 `edge://extensions`（或 `chrome://extensions`），开启“开发人员模式”，点击“加载解压缩的扩展”，选择解压后的目录。
+Local trial: download the zip from Releases and extract it, open `edge://extensions` (or `chrome://extensions`), turn on "Developer mode", click "Load unpacked", and select the extracted directory.
 
-## 使用
+## Usage
 
-点击工具栏上的 TabFade 图标打开弹窗，确认开关处于“动画已开启”状态即可，不需要刷新页面。
+Click the TabFade icon in the toolbar to open the popup and make sure the switch reads "Animations on". No page refresh is needed.
 
-点击“打开详细设置”可以调整：
+Click "Open detailed settings" to adjust:
 
-| 设置项 | 默认值 | 说明 |
+| Setting | Default | Description |
 | --- | --- | --- |
-| 动画类型 | 模糊 | 模糊 / 擦除 / 收缩 |
-| 动画时长 | 350 ms | 80–1500 ms |
-| 初始模糊半径 | 24 px | 0–30 px |
-| 擦除角度 | 35° | 仅擦除效果 |
-| 擦除光带强度 | 85% | 仅擦除效果 |
-| 动画曲线 | `cubic-bezier(0.22, 1, 0.36, 1)` | 支持预设或自定义 cubic-bezier |
-| 站点过滤 | 黑名单，空列表 | 黑名单=不在这些网站播放；白名单=只在列出的网站播放 |
-| 快速切换跳过 | 开启，160 ms | 快速连按时不累积动画 |
-| 动画刷新率上限 | 跟随显示器 | 可限制到 60 / 90 / 120 / 144 fps |
-| 性能优先模式 | 关闭 | 可自定义采样率与模糊半径上限 |
+| Animation type | Blur | Blur / Wipe / Contract |
+| Animation duration | 350 ms | 80–1500 ms |
+| Initial blur radius | 24 px | 0–30 px |
+| Wipe angle | 35° | Wipe effect only |
+| Wipe light-band intensity | 85% | Wipe effect only |
+| Animation curve | `cubic-bezier(0.22, 1, 0.36, 1)` | Presets or custom cubic-bezier |
+| Site filter | Blocklist, empty list | Blocklist = don't animate on these sites; allowlist = animate only on listed sites |
+| Skip on rapid switching | On, 160 ms | Rapid repeated switches do not stack animations |
+| Animation refresh-rate cap | Follow display | Cap to 60 / 90 / 120 / 144 fps |
+| Performance-first mode | Off | Custom sample rate and blur-radius cap |
 
-## 权限与隐私
+## Permissions and privacy
 
-扩展申请两类权限，都只用于动画本身：
+The extension requests two kinds of permissions, both used only for the animation itself:
 
-- `storage`：在本机保存上述设置。
-- 所有 HTTP / HTTPS 网站的访问权限：在页面上注入动画层，并读取网页的 `meta[name="theme-color"]` 作为光带配色。
+- `storage`: saves the settings above locally.
+- Access to all HTTP / HTTPS websites: injects the animation layer into pages and reads the page's `meta[name="theme-color"]` as the light-band colour.
 
-**不收集、不上传任何数据**，没有任何网络请求。详细说明见 [PRIVACY.md](./PRIVACY.md)。
+**No data is collected or uploaded**, and there are no network requests. See [PRIVACY.md](./PRIVACY.md) for details.
 
-## 已知限制
+## Known limitations
 
-- 这是新页面的**进入动画**，不是两个页面之间的真实交叉淡化。浏览器原生的标签切换时序无法被扩展完全控制，因此看不到旧页面淡出的过程。
-- Firefox 的内部页面、扩展商店页面等受保护页面不允许内容脚本运行，这些标签切换时没有动画。
-- 网站的主题色如果是在页面加载后才动态插入的，本次切换会使用中性回退色。
-- 性能优先模式降低的是扩展动画层的开销，不影响网页自身的渲染分辨率与刷新率。
+- This is an **entrance animation** for the new page, not a true cross-fade between two pages. The browser's native tab-switch timing cannot be fully controlled by an extension, so the old page is not seen fading out.
+- Firefox internal pages, add-on store pages and other protected pages do not allow content scripts, so tab switches there have no animation.
+- If a site's theme colour is inserted dynamically after page load, that switch falls back to a neutral colour.
+- Performance-first mode reduces the overhead of the extension's animation layer; it does not affect the page's own rendering resolution or refresh rate.
 
-## 开发
+## Development
 
 ```text
 .
 ├── manifest.json
-├── shared.js            设置规范、域名匹配、缓动曲线
-├── background.js        标签激活消息与快速切换判定
-├── content.js           覆盖层与三种动画
-├── options/             详细设置页
-├── popup/               工具栏弹窗
-├── icons/               图标（含 SVG 源文件）
-├── _locales/            中英文文案
-├── scripts/             打包脚本
-├── store/               商店截图
-└── tests/               单元测试
+├── shared.js            settings schema, domain matching, easing curves
+├── background.js        tab activation messages and rapid-switch detection
+├── content.js           overlay and the three animations
+├── options/             detailed settings page
+├── popup/               toolbar popup
+├── icons/               icons (including SVG sources)
+├── _locales/            English and Chinese messages
+├── scripts/             packaging scripts
+├── store/               store screenshots
+└── tests/               unit tests
 ```
 
-## 许可证
+## License
 
 [MIT](./LICENSE)
